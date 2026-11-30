@@ -37,7 +37,7 @@ The sidebar exposes the reporting mode used to construct the workflow:
 - **Gemini + Fallback** — uses the Gemini-backed `LLMReportGenerator` and the deterministic generator as fallback. A Gemini API key is required.
 - **Ollama + Fallback** — uses the Ollama-backed `LLMReportGenerator` and deterministic fallback. Host and model configuration are required. The LLM output is normalized and validated against the four-area narrative contract; common Ollama formatting such as `<think>` blocks, Markdown headings and numbered headings is handled before structural validation.
 
-These modes affect report generation only. All modes execute the deterministic assessment first. Provider configuration is read through `app/config.py` and may be supplied through deployment/environment settings.
+These modes affect report generation only. All modes execute the deterministic assessment first. **Availability depends on the runtime:** local execution exposes all three modes, while Streamlit Community Cloud exposes only Deterministic and Gemini + Fallback; Ollama requires a separately running local service and is not offered by the hosted demo. Provider configuration is read through `app/config.py` and may be supplied through deployment/environment settings.
 
 ## Execution sequence
 
