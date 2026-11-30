@@ -61,7 +61,7 @@ Tests under `tests/app/` currently focus on the in-code demo-scenario builder an
 
 ## LLM and provider tests
 
-The LLM test group covers client behaviour, prompt construction, generated-output structure and evidence grounding. Provider-facing tests may use mocks to keep the default suite deterministic and independent of external services.
+The LLM test group covers client behaviour, prompt construction, generated-output structure and evidence grounding. **The current default suite and CI do not perform live Gemini or Ollama model evaluations:** Gemini and Ollama client tests mock their provider SDK/client, keeping the suite deterministic and independent of external services. Any manual evaluation with live providers should be reported separately, with the model/version, test cases and evaluation method stated explicitly; it must not be described as an automated CI check.
 
 Ollama-dependent tests use the `ollama` pytest marker. The repository's `pyproject.toml` sets the default pytest expression to `-m 'not ollama'`, so those tests are excluded from an ordinary test run. Running them requires an available Ollama service and the relevant model/configuration. Do not interpret their default exclusion as evidence that they passed.
 
