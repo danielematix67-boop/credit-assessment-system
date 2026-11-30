@@ -35,7 +35,7 @@ This directory contains the business, user and technical documentation for Credi
 |---|---|
 | [Credit Monitoring Scope](credit-monitoring-scope.md) | Business purpose, analytical scope and implementation limitations |
 | [Getting Started](getting-started.md) | Environment setup and first execution |
-| [Application Workflow](application-workflow.md) | Current UI flow and user interactions |
+| [Application Layer](application-layer.md) | Responsibilities and module boundaries in the Streamlit application |\n| [Application Workflow](application-workflow.md) | Current UI flow and user interactions |
 | [Architecture](architecture.md) | Components, boundaries and end-to-end data flow |
 | [Rules](rules.md) | Rule configuration, implementation, registration and change checklist |
 | [Validation](validation.md) | Input validity, evaluation semantics and assessment invariants |
@@ -46,7 +46,7 @@ This directory contains the business, user and technical documentation for Credi
 | [Behavioural Analysis](behavioural-analysis.md) | Behavioural indicators and CR exposure context |
 | [Security and Data Handling](security-data-handling.md) | Synthetic data, secrets and information-handling constraints |
 | [Glossary](glossary.md) | Domain and technical terminology |
-| [Architecture Decisions](architecture-decisions.md) | Rationale for significant architectural choices |
+| [Architecture Decisions](architecture-decisions.md) | Rationale for significant architectural choices |\n| [ADR-016](adr-016-complete-rule-evidence-reporting.md) | Decision to preserve complete rule evidence through reporting |\n| [ADR-017](adr-017-rule-implementation-configuration-separation.md) | Separation between declarative rule configuration and Python implementation |
 
 ## Documentation conventions
 
