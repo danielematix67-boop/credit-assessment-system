@@ -346,5 +346,6 @@ Before merging a new rule:
 - [ ] UI verified without duplicating business logic.
 - [ ] Full lint/type/test/coverage gate passes.
 - [ ] Customer Profile contextual fields are not converted into pseudo-rules merely to expose them in reporting.
-- [ ] If Executive Summary profile context changes, `CustomerProfileMaterialityPolicy` and its tests are updated.
+- [ ] If the profile materiality-selection policy changes, `CustomerProfileMaterialityPolicy` and its tests are updated.
+- [ ] If the fixed Executive Narrative profile block changes, update the reporting renderer and its regression tests.
 - [ ] Documentation updated only where architecture, policy or examples changed.

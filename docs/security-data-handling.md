@@ -42,9 +42,7 @@ Never expose credentials in logs, screenshots, reports, commits or error message
 
 **In simple terms:** do not send or store information merely because it is available. Send only what the next processing step actually needs.
 
-For LLM reporting, the provider is used to rewrite/synthesise rule findings from the structured analysis; it does not author the fixed Customer Profile context or the Centrale dei Rischi exposure summary. `ReportingAgent` inserts those application-rendered blocks after report generation. The separate `material_customer_profile` subset is computed by the analysis layer but is not the source of the fixed Executive Narrative profile block. Do not send production or confidential customer information to an external provider without the required authorisation and governance controls.
-
-Production or confidential banking data must not be sent to an external provider without explicit authorisation and the applicable organisational, legal and governance controls.
+For LLM reporting, the provider is used to rewrite/synthesise rule findings from the structured analysis; it does not author the fixed Customer Profile context or the Centrale dei Rischi exposure summary. `ReportingAgent` inserts those application-rendered blocks after report generation. The separate `material_customer_profile` subset is computed by the analysis layer but is not the source of the fixed Executive Narrative profile block. Do not send production or confidential customer information to an external provider without explicit authorisation and the applicable organisational, legal and governance controls.
 
 ## The AI boundary
 
