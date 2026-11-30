@@ -203,7 +203,9 @@ LLM output is treated as untrusted text before it becomes part of the Executive 
 
 Small local models can occasionally return four blank-line-separated paragraphs while labeling only the first three assessment areas. The parser has a deliberately narrow recovery path for this shape: when the first three headings appear once and in canonical order, and exactly four non-empty paragraphs are present, the final unlabeled paragraph is assigned to **Debt Sustainability**. The first three labels are stripped as part of normalization. This is not a general relaxation of the contract: duplicated, misordered, partially missing or otherwise malformed headings remain invalid, and the recovered narrative must still pass the normal structural and evidence-grounding checks. If recovery or validation fails, deterministic reporting is used.
 
-This normalization changes presentation only. It does not allow the model to alter deterministic status, severity, findings or materiality.\n\n## Grounding
+This normalization changes presentation only. It does not allow the model to alter deterministic status, severity, findings or materiality.
+
+## Grounding
 
 Generated narrative is treated as untrusted output. Grounding validation protects deterministic facts, particularly material indicator values and findings.
 

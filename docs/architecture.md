@@ -93,18 +93,13 @@ Customer Profile Assessment
  Executive Narrative           separate analysis field
 ```
 
-The contextual profile is represented by `CustomerProfileAnalysis`, rather than by pseudo-rules. This model preserves four reporting areas:
+The contextual profile is represented by `CustomerProfileAnalysis`, not by pseudo-rules. It preserves four ordered areas: General Information, Risk Profile & Predictiveness, Relationship & Counterparty Context, and Relevant Events.
 
-- General Information;
-- Risk Profile & Predictiveness;
-- Relationship & Counterparty Context;
-- Relevant Events.
+Deterministic Customer Profile rules remain part of the authoritative assessment and can contribute to the section status. Descriptive information (for example, business activity, ownership and historical context) remains contextual unless a configured rule explicitly evaluates it.
 
-Deterministic customer-profile rules remain part of the authoritative assessment path and can contribute to the Customer Profile section status. Descriptive fields such as business activity, ownership context, active EWIs and historical context do not automatically become `RuleResult` objects.
+`CaseAnalysisAgent` retains the full structured profile and separately computes `material_customer_profile` through `CustomerProfileMaterialityPolicy`. The latter is a distinct analysis field; it is **not** the source of the fixed Executive Narrative context. After the selected generator returns, `ReportingAgent` inserts the same concise deterministic profile block for primary and fallback reporting, then preserves the triggered Customer Profile rule findings. The renderer selects general information, rating/PD details and relationship/ownership/facility context from the full profile; it excludes EWS/EWI and regulatory-grade details, past-due/restructuring/forborne information, relevant events and risk-group interdependence/independence.
 
-For analysis, `CaseAnalysisAgent` builds the full structured `CustomerProfileAnalysis` and also computes a separate `material_customer_profile` subset through `CustomerProfileMaterialityPolicy`. The policy excludes fields already represented by configured deterministic Customer Profile rules and omits non-material zero/false values. This subset is retained as a separate analysis field; it does **not** drive the fixed Executive Narrative profile block. Instead, `ReportingAgent` inserts a concise deterministic block after the selected generator returns. The renderer selects general information, rating/PD details and relationship/ownership/facility context from the full profile. It excludes EWS/EWI and regulatory-grade details, past-due/restructuring/forborne information, relevant events and risk-group interdependence/independence. Triggered Customer Profile rule findings are appended separately. The same post-processing applies to primary and fallback generators, so reporting mode cannot change the fixed context.
-
-This separation is important because **customer context is broader than rule evidence**. The analysis model retains the full profile, but the fixed Executive Narrative block uses a deliberately concise deterministic selection from it. Triggered Customer Profile rule findings remain a separate subsequent part of the same section. The Executive Narrative therefore presents one fixed Customer Profile context block followed by rule evidence, rather than duplicating the detailed profile or creating duplicate sections.
+The detailed four-area profile, materiality subset and fixed Executive Narrative block serve different purposes. Their field-level rendering rules are documented in [`reporting.md`](reporting.md).
 
 ## Input validation boundary
 
